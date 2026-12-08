@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiruvananthapuram LULC Classification | GIS Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header class="project-header">
+    <div class="project-header-container">
+        <a href="../index.html" class="logo">GIS Portfolio</a>
+        <a href="../index.html#projects" class="back-link">← Back to Projects</a>
+    </div>
+</header>
+
+<main class="project-detail-container">
+
+    <section class="project-detail-heading">
+        <span class="section-label">REMOTE SENSING & MACHINE LEARNING</span>
+        <h1>Land Use/Land Cover Classification of Thiruvananthapuram</h1>
+        <p>
+            A supervised land use and land cover classification using
+            Landsat 8 and 9 satellite imagery, spectral indices and
+            Random Forest machine learning in Google Earth Engine.
+        </p>
+    </section>
+
+    <section class="project-detail-section">
+        <h2>Project Overview</h2>
+        <p>
+            This project focused on mapping the major land use and land
+            cover categories across Thiruvananthapuram using multispectral
+            satellite imagery. Landsat 8 and Landsat 9 imagery from 2024
+            were processed in Google Earth Engine to generate a cloud-masked
+            median composite for classification.
+        </p>
+    </section>
+
+    <section class="project-detail-section">
+        <h2>Classification Map</h2>
+        <div class="project-map">
+            <img src="../images/lulc/lulc-classification.jpeg"
+                 alt="Land use and land cover classification map of Thiruvananthapuram">
+        </div>
+        <p class="image-caption">
+            Classified land use and land cover result generated using
+            Random Forest in Google Earth Engine.
+        </p>
+    </section>
+
+    <section class="project-detail-section">
+        <h2>Methodology</h2>
+        <ol>
+            <li>Selection of Landsat 8 and Landsat 9 Collection 2 Level 2 imagery for 2024.</li>
+            <li>Cloud and cloud-shadow masking using the QA_PIXEL band.</li>
+            <li>Generation of a median satellite image composite.</li>
+            <li>Calculation of spectral indices: EVI, NBR, NDMI, NDWI, NDBI and NDBaI.</li>
+            <li>Incorporation of SRTM elevation data.</li>
+            <li>Preparation of training and testing samples using an 80:20 split.</li>
+            <li>Supervised classification using a Random Forest model with 300 trees.</li>
+            <li>Accuracy assessment using a confusion matrix and Kappa coefficient.</li>
+        </ol>
+    </section>
+
+    <section class="project-detail-section">
+        <h2>Land Use/Land Cover Classes</h2>
+        <div class="lulc-classes">
+            <div><span class="class-color forest"></span>Forest</div>
+            <div><span class="class-color wasteland"></span>Wasteland</div>
+            <div><span class="class-color agriculture"></span>Agriculture</div>
+            <div><span class="class-color water"></span>Water</div>
+            <div><span class="class-color builtup"></span>Built-up</div>
+            <div><span class="class-color mixed"></span>Mixed Vegetation</div>
+        </div>
+    </section>
+
+    <section class="project-detail-section">
+        <h2>Accuracy Assessment</h2>
+        <div class="accuracy-grid">
+            <div class="accuracy-card">
+                <h3>92.89%</h3>
+                <p>Overall Accuracy</p>
+            </div>
+            <div class="accuracy-card">
+                <h3>0.9068</h3>
+                <p>Kappa Coefficient</p>
+            </div>
+        </div>
+        <p>
+            The accuracy assessment was performed using the held-out
+            testing samples from the 80:20 random split. These values
+            represent the model's performance on those test samples.
+        </p>
+    </section>
+
+    <section class="project-detail-section">
+        <h2>Tools & Technologies</h2>
+        <div class="project-tags">
+            <span>Google Earth Engine</span>
+            <span>JavaScript</span>
+            <span>Landsat 8/9</span>
+            <span>SRTM DEM</span>
+            <span>Spectral Indices</span>
+            <span>Random Forest</span>
+            <span>Supervised Classification</span>
+            <span>Remote Sensing</span>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
