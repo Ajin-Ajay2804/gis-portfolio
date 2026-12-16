@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Landsat Thermal Downscaling from 30m to 10m Using Machine Learning</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Leaflet CSS -->
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<!-- Leaflet Side-by-Side CSS -->
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet-side-by-side@2.2.0/layout.css"></head>
+
+<body>
+
+    <header class="project-header">
+        <div class="container">
+            <a href="../index.html" class="logo">GIS Portfolio</a>
+            <a href="../index.html#projects" class="back-link">Back to Projects</a>
+        </div>
+    </header>
+
+
+<main class="project-page">
+
+    <section class="project-hero">
+
+        <div class="container">
+            <h1>Landsat Thermal Downscaling from 30m to 10m Using Machine Learning</h1>
+
+            <p>
+                Exploring machine learning-based thermal downscaling
+                to generate finer-resolution Land Surface Temperature
+                estimates using multi-source satellite data.
+            </p>
+        </div>
+
+    </section>
+
+
+        <section class="project-content">
+            <div class="container">
+
+                <h2>Overview</h2>
+                <p>
+                    This study explores the downscaling of Landsat-derived
+                    Land Surface Temperature (LST) from 30m to 10m spatial
+                    resolution using Sentinel-2 spectral information and
+                    environmental predictors.
+                </p>
+
+                <p>
+                    A XGBoost model was developed using
+                    multi-source Earth observation data. Model performance
+                    was evaluated at the original 30m resolution, followed
+                    by the generation of a finer-resolution thermal estimate.
+                </p>
+                
+                                <!-- Interactive Thermal Map -->
+<section class="thermal-map-section">
+  <h2>Interactive Thermal Comparison</h2>
+  <p>Explore the original Landsat 30m Land Surface Temperature and the XGBoost-predicted 10m thermal output using this interactive map.</p>
+  <div id="thermal-map"></div>
+  <p class="map-note">Drag the divider to compare the two thermal layers.</p>
+</section>
+
+
+                <h2>Study Area and Data</h2>
+
+                <div class="project-info">
+                    <div>
+                        <h3>Study Area</h3>
+                        <p>Kochi Region, Kerala</p>
+                    </div>
+
+
+
+                <h2>Methodology</h2>
+
+                <ol>
+                    <li>Preparation of Landsat-derived Land Surface Temperature at 30m resolution.</li>
+                    <li>Preparation of 10m Sentinel-2 spectral predictors.</li>
+                    <li>Extraction and preparation of training samples.</li>
+                    <li>Development of a XGBoost model.</li>
+                    <li>Model evaluation using RMSE, MAE and R².</li>
+                    <li>Application of the trained model to 10m predictor data.</li>
+                    <li>Aggregation of the downscaled output for comparison with the original 30m reference.</li>
+                    <li>Analysis of predictor importance.</li>
+                </ol>
+
+                <h2>Model Performance</h2>
+
+                <div class="project-info">
+                    <div>
+                        <h3>RMSE</h3>
+                        <p>0.8553</p>
+                    </div>
+
+                    <div>
+                        <h3>MAE</h3>
+                        <p>0.6249</p>
+                    </div>
+
+                    <div>
+                        <h3>R² at 30m</h3>
+                        <p>0.8431</p>
+                    </div>
+
+                    <div>
+                        <h3>Aggregated 10m R²</h3>
+                        <p>0.8387</p>
+                    </div>
+                </div>
+
+                <p>
+                    The model evaluation indicated a good relationship
+                    between the predicted and reference LST values.
+                    The aggregated downscaled output also showed a strong
+                    agreement with the original 30m reference.
+                </p>
+
+                <h2>Predictor Importance</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Predictor</th>
+                            <th>Importance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>NDMI</td>
+                            <td>0.313</td>
+                        </tr>
+                        <tr>
+                            <td>NDBI</td>
+                            <td>0.264</td>
+                        </tr>
+                        <tr>
+                            <td>SWIR2</td>
+                            <td>0.128</td>
+                        </tr>
+                        <tr>
+                            <td>EVI</td>
+                            <td>0.071</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>Technical Highlights</h2>
+
+                <ul>
+                    <li>Machine learning-based thermal downscaling.</li>
+                    <li>Integration of Landsat and Sentinel-2 data.</li>
+                    <li>eXtreme Gradient Boosting.</li>
+                    <li>Thermal prediction at 10m spatial resolution.</li>
+                    <li>Model evaluation and feature importance analysis.</li>
+                </ul>
+
+                <h2>Important Note</h2>
+
+                <p>
+                    The 10m thermal output represents a machine learning-based
+                    estimate derived from satellite predictors. It is not a
+                    direct thermal observation at 10m resolution.
+                </p>
+
+                <h2>Tools and Technologies</h2>
+
+                <div class="project-tags">
+                    <span>Google Earth Engine</span>
+                    <span>Python</span>
+                    <span>Google Colab</span>
+                    <span>XGBoost</span>
+                    <span>Landsat</span>
+                    <span>Sentinel-2</span>
+                    <span>Remote Sensing</span>
+                    <span>Machine Learning</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+<!-- JavaScript Libraries -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/georaster/dist/georaster.browser.bundle.min.js"></script>
+<script src="https://unpkg.com/proj4"></script>
+<script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/digidem/leaflet-side-by-side@2.2.0/leaflet-side-by-side.js"></script>
+
+
+
+<script>
+const map = L.map('thermal-map').setView([9.9312, 76.2673], 11);
+
+// OpenStreetMap basemap
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+}).addTo(map);
+
+// GeoTIFF paths
+const landsatURL = '../data/thermal/landsat_lst_30m.tif';
+const xgboostURL = '../data/thermal/xgboost_lst_10m.tif';
+
+// Temperature colour function
+function createTemperatureColour(value, min, max, noData) {
+
+    if (
+        value === null ||
+        value === undefined ||
+        !Number.isFinite(value) ||
+        value === noData
+    ) {
+        return null;
+    }
+
+    const ratio = Math.max(
+        0,
+        Math.min(1, (value - min) / (max - min))
+    );
+
+    const colours = [
+        [0, 104, 55],
+        [49, 163, 84],
+        [120, 198, 121],
+        [194, 230, 153],
+        [255, 255, 191],
+        [254, 224, 139],
+        [253, 174, 97],
+        [244, 109, 67],
+        [215, 48, 39],
+        [165, 0, 38]
+    ];
+
+    const position = ratio * (colours.length - 1);
+    const index = Math.min(
+        Math.floor(position),
+        colours.length - 2
+    );
+
+    const fraction = position - index;
+
+    const rgb = colours[index].map((colour, i) =>
+        Math.round(
+            colour + fraction * (colours[index + 1][i] - colour)
+        )
+    );
+
+    return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+}
+
+// Load and display both rasters
+async function loadThermalMaps() {
+
+    try {
+
+        const [landsatResponse, xgboostResponse] = await Promise.all([
+            fetch(landsatURL),
+            fetch(xgboostURL)
+        ]);
+
+        if (!landsatResponse.ok || !xgboostResponse.ok) {
+            throw new Error('Could not load the GeoTIFF files.');
+        }
+
+        const [landsatBuffer, xgboostBuffer] = await Promise.all([
+            landsatResponse.arrayBuffer(),
+            xgboostResponse.arrayBuffer()
+        ]);
+
+        const [landsatRaster, xgboostRaster] = await Promise.all([
+            parseGeoraster(landsatBuffer),
+            parseGeoraster(xgboostBuffer)
+        ]);
+
+        // Common temperature range for both maps
+        const minTemp = Math.min(
+            landsatRaster.mins[0],
+            xgboostRaster.mins[0]
+        );
+
+        const maxTemp = Math.max(
+            landsatRaster.maxs[0],
+            xgboostRaster.maxs[0]
+        );
+
+        console.log('Common temperature range:', minTemp, maxTemp);
+
+        // Landsat 30m layer
+        const landsatLayer = new GeoRasterLayer({
+            georaster: landsatRaster,
+            opacity: 0.85,
+            resolution: 256,
+            pixelValuesToColorFn: values =>
+                createTemperatureColour(
+                    values[0],
+                    minTemp,
+                    maxTemp,
+                    landsatRaster.noDataValue
+                )
+        });
+
+        // XGBoost 10m layer
+        const xgboostLayer = new GeoRasterLayer({
+            georaster: xgboostRaster,
+            opacity: 0.85,
+            resolution: 256,
+            pixelValuesToColorFn: values =>
+                createTemperatureColour(
+                    values[0],
+                    minTemp,
+                    maxTemp,
+                    xgboostRaster.noDataValue
+                )
+        });
+
+        // Add both layers to the map
+        landsatLayer.addTo(map);
+        xgboostLayer.addTo(map);
+
+        // Fit map to the study area
+        const bounds = landsatLayer.getBounds();
+        bounds.extend(xgboostLayer.getBounds());
+        map.fitBounds(bounds);
+
+        // Add swipe comparison
+const swipeControl = L.control.sideBySide(
+    landsatLayer,
+    xgboostLayer
+).addTo(map);
+
+// Shift + drag anywhere on the map to move the swipe divider
+const mapContainer = map.getContainer();
+
+let isSwiping = false;
+let wasDraggingEnabled = true;
+
+mapContainer.addEventListener('pointerdown', function(e) {
+    if (e.button === 0) {
+        isSwiping = true;
+        wasDraggingEnabled = map.dragging.enabled();
+
+        map.dragging.disable();
+        e.preventDefault();
+    }
+});
+
+mapContainer.addEventListener('pointermove', function(e) {
+    if (!isSwiping) return;
+
+    const rect = mapContainer.getBoundingClientRect();
+
+    const position = Math.max(
+        0,
+        Math.min(1, (e.clientX - rect.left) / rect.width)
+    );
+
+    swipeControl._range.value = position;
+    swipeControl._range.dispatchEvent(new Event('input'));
+});
+
+window.addEventListener('pointerup', function() {
+    if (isSwiping) {
+        isSwiping = false;
+
+        if (wasDraggingEnabled) {
+            map.dragging.enable();
+        }
+    }
+});
+
+        console.log('Both thermal layers displayed successfully!');
+
+        // Layer labels
+const landsatLabel = L.control({ position: 'topleft' });
+
+landsatLabel.onAdd = function() {
+    const div = L.DomUtil.create('div', 'thermal-layer-label');
+    div.innerHTML = 'Landsat LST – 30m';
+    return div;
+};
+
+landsatLabel.addTo(map);
+
+const xgboostLabel = L.control({ position: 'topright' });
+
+xgboostLabel.onAdd = function() {
+    const div = L.DomUtil.create('div', 'thermal-layer-label');
+    div.innerHTML = 'Downscaled LST – 10m';
+    return div;
+};
+
+xgboostLabel.addTo(map);
+
+
+// Temperature legend
+const legend = L.control({ position: 'bottomright' });
+
+legend.onAdd = function() {
+    const div = L.DomUtil.create('div', 'thermal-legend');
+
+    div.innerHTML = `
+        <strong>Land Surface Temperature (°C)</strong>
+        <div class="thermal-legend-gradient"></div>
+        <div class="thermal-legend-values">
+            <span>${minTemp.toFixed(1)}°C</span>
+            <span>${maxTemp.toFixed(1)}°C</span>
+        </div>
+    `;
+
+    return div;
+};
+
+legend.addTo(map);
+
+    } catch (error) {
+        console.error('Thermal map error:', error);
+    }
+}
+
+loadThermalMaps();
+</script>
+
+
+
+
+</body>
+</html>
