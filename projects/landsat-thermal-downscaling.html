@@ -29,27 +29,29 @@
     </header>
 
 
+
 <main class="project-page">
 
+    <!-- PROJECT HERO -->
     <section class="project-hero">
-
         <div class="container">
             <h1>Landsat Thermal Downscaling from 30m to 10m Using Machine Learning</h1>
-
             <p>
-                Exploring machine learning-based thermal downscaling
-                to generate finer-resolution Land Surface Temperature
-                estimates using multi-source satellite data.
+                Machine learning-based thermal downscaling to generate
+                finer-resolution Land Surface Temperature estimates
+                using multi-source satellite data.
             </p>
         </div>
-
     </section>
 
 
-        <section class="project-content">
-            <div class="container">
+    <section class="project-content">
+        <div class="container">
 
-                <h2>Overview</h2>
+            <!-- 01 OVERVIEW -->
+            <section class="thermal-section">
+                <h2>Project Overview</h2>
+
                 <p>
                     This study explores the downscaling of Landsat-derived
                     Land Surface Temperature (LST) from 30m to 10m spatial
@@ -58,114 +60,158 @@
                 </p>
 
                 <p>
-                    A XGBoost model was developed using
-                    multi-source Earth observation data. Model performance
-                    was evaluated at the original 30m resolution, followed
-                    by the generation of a finer-resolution thermal estimate.
+                    An XGBoost model was developed using multi-source
+                    Earth observation data. Model performance was evaluated
+                    at the original 30m resolution, followed by the
+                    generation of a finer-resolution thermal estimate.
                 </p>
-                
-                                <!-- Interactive Thermal Map -->
-<section class="thermal-map-section">
-  <h2>Interactive Thermal Comparison</h2>
-  <p>Explore the original Landsat 30m Land Surface Temperature and the XGBoost-predicted 10m thermal output using this interactive map.</p>
-  <div id="thermal-map"></div>
-  <p class="map-note">Drag the divider to compare the two thermal layers.</p>
-</section>
+            </section>
 
 
+            <!-- 02 INTERACTIVE MAP -->
+            <section class="thermal-map-section thermal-section">
+                <h2>Interactive Thermal Comparison</h2>
+
+                <p>
+                    Compare the original Landsat 30m Land Surface
+                    Temperature with the XGBoost-predicted 10m thermal output.
+                </p>
+
+                <div id="thermal-map"></div>
+
+                <p class="map-note">
+                    Drag the divider to compare the two thermal layers.
+                </p>
+            </section>
+
+
+            <!-- 03 STUDY AREA AND DATA -->
+            <section class="thermal-section">
                 <h2>Study Area and Data</h2>
 
-                <div class="project-info">
-                    <div>
+                <div class="thermal-study-grid">
+
+                    <div class="thermal-info-card">
                         <h3>Study Area</h3>
                         <p>Kochi Region, Kerala</p>
                     </div>
 
+                    <div class="thermal-info-card">
+                        <h3>Thermal Data</h3>
+                        <p>Landsat-derived LST at 30m</p>
+                    </div>
+
+                    <div class="thermal-info-card">
+                        <h3>Spectral Predictors</h3>
+                        <p>Sentinel-2 at 10m</p>
+                    </div>
+
+                </div>
+            </section>
 
 
+            <!-- 04 METHODOLOGY -->
+            <section class="thermal-section">
                 <h2>Methodology</h2>
 
-                <ol>
+                <ol class="thermal-methodology">
                     <li>Preparation of Landsat-derived Land Surface Temperature at 30m resolution.</li>
                     <li>Preparation of 10m Sentinel-2 spectral predictors.</li>
                     <li>Extraction and preparation of training samples.</li>
-                    <li>Development of a XGBoost model.</li>
+                    <li>Development of an XGBoost model.</li>
                     <li>Model evaluation using RMSE, MAE and R².</li>
                     <li>Application of the trained model to 10m predictor data.</li>
                     <li>Aggregation of the downscaled output for comparison with the original 30m reference.</li>
                     <li>Analysis of predictor importance.</li>
                 </ol>
+            </section>
 
+
+            <!-- 05 MODEL PERFORMANCE -->
+            <section class="thermal-section">
                 <h2>Model Performance</h2>
 
-                <div class="project-info">
-                    <div>
-                        <h3>RMSE</h3>
-                        <p>0.8553</p>
+                <div class="thermal-metrics-grid">
+
+                    <div class="thermal-metric-card">
+                        <span>RMSE</span>
+                        <h3>0.8553</h3>
                     </div>
 
-                    <div>
-                        <h3>MAE</h3>
-                        <p>0.6249</p>
+                    <div class="thermal-metric-card">
+                        <span>MAE</span>
+                        <h3>0.6249</h3>
                     </div>
 
-                    <div>
-                        <h3>R² at 30m</h3>
-                        <p>0.8431</p>
+                    <div class="thermal-metric-card">
+                        <span>R² at 30m</span>
+                        <h3>0.8431</h3>
                     </div>
 
-                    <div>
-                        <h3>Aggregated 10m R²</h3>
-                        <p>0.8387</p>
+                    <div class="thermal-metric-card">
+                        <span>Aggregated 10m R²</span>
+                        <h3>0.8387</h3>
                     </div>
+
                 </div>
 
-                <p>
+                <p class="thermal-performance-text">
                     The model evaluation indicated a good relationship
                     between the predicted and reference LST values.
                     The aggregated downscaled output also showed a strong
                     agreement with the original 30m reference.
                 </p>
+            </section>
 
-                <h2>Predictor Importance</h2>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Predictor</th>
-                            <th>Importance</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>NDMI</td>
-                            <td>0.313</td>
-                        </tr>
-                        <tr>
-                            <td>NDBI</td>
-                            <td>0.264</td>
-                        </tr>
-                        <tr>
-                            <td>SWIR2</td>
-                            <td>0.128</td>
-                        </tr>
-                        <tr>
-                            <td>EVI</td>
-                            <td>0.071</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <!-- 06 PREDICTOR IMPORTANCE -->
+            
+<section class="thermal-section">
+    <h2>Predictor Importance</h2>
 
+    <div class="thermal-predictor-list">
+
+        <div class="thermal-predictor-item">
+            <span class="predictor-name">NDMI</span>
+            <span class="predictor-value">0.313</span>
+        </div>
+
+        <div class="thermal-predictor-item">
+            <span class="predictor-name">NDBI</span>
+            <span class="predictor-value">0.264</span>
+        </div>
+
+        <div class="thermal-predictor-item">
+            <span class="predictor-name">SWIR2</span>
+            <span class="predictor-value">0.128</span>
+        </div>
+
+        <div class="thermal-predictor-item">
+            <span class="predictor-name">EVI</span>
+            <span class="predictor-value">0.071</span>
+        </div>
+
+    </div>
+</section>
+
+
+
+            <!-- 07 TECHNICAL HIGHLIGHTS -->
+            <section class="thermal-section">
                 <h2>Technical Highlights</h2>
 
-                <ul>
+                <ul class="thermal-highlights">
                     <li>Machine learning-based thermal downscaling.</li>
                     <li>Integration of Landsat and Sentinel-2 data.</li>
-                    <li>eXtreme Gradient Boosting.</li>
+                    <li>eXtreme Gradient Boosting (XGBoost).</li>
                     <li>Thermal prediction at 10m spatial resolution.</li>
                     <li>Model evaluation and feature importance analysis.</li>
                 </ul>
+            </section>
 
+
+            <!-- 08 IMPORTANT NOTE -->
+            <section class="thermal-note">
                 <h2>Important Note</h2>
 
                 <p>
@@ -173,7 +219,11 @@
                     estimate derived from satellite predictors. It is not a
                     direct thermal observation at 10m resolution.
                 </p>
+            </section>
 
+
+            <!-- 09 TOOLS AND TECHNOLOGIES -->
+            <section class="thermal-section">
                 <h2>Tools and Technologies</h2>
 
                 <div class="project-tags">
@@ -186,11 +236,13 @@
                     <span>Remote Sensing</span>
                     <span>Machine Learning</span>
                 </div>
+            </section>
 
-            </div>
-        </section>
+        </div>
+    </section>
 
-    </main>
+</main>
+
 <!-- JavaScript Libraries -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/georaster/dist/georaster.browser.bundle.min.js"></script>
